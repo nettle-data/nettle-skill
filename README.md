@@ -1,93 +1,56 @@
-# nettle-skill
+# Nettle Gateway Skill
 
-Gateway skill for connecting agents to Nettle — autonomous data analysis platform. Installable via skills.sh.
+A one-command [Agent Skill](https://agentskills.io) that connects your AI agent — Claude
+Code, Cursor, Codex, Claude Desktop — to **[Nettle](https://app.nettle.llc)**, a hosted
+autonomous data-analysis platform.
 
-## Getting started
+Install it, point Nettle at a dataset, and the platform ingests the data, infers a schema,
+indexes it for search, and runs a full AI research pipeline that produces a structured
+report with charts and insights — no account, no API key, no setup.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## Install
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
-
-```
-cd existing_repo
-git remote add origin https://gitlab.com/nettle-oss/nettle-skill.git
-git branch -M main
-git push -uf origin main
+```bash
+npx skills add https://gitlab.com/nettle-oss/nettle-skill
 ```
 
-## Integrate with your tools
+This drops the skill into your agent's skills directory. In Claude Code, invoke it with
+`/nettle` or just ask something like *"analyze this CSV with Nettle"* and the agent will
+load it automatically.
 
-* [Set up project integrations](https://gitlab.com/nettle-oss/nettle-skill/-/settings/integrations)
+You can also wire up the MCP server directly without the skill:
 
-## Collaborate with your team
+```bash
+claude mcp add --transport http nettle https://app.nettle.llc/mcp
+```
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+## What it does
 
-## Test and Deploy
+- **Connects** your agent to the Nettle MCP server (`https://app.nettle.llc/mcp`) and
+  documents the REST API (`https://app.nettle.llc/api/v1`, interactive docs at `/docs`).
+- **Drives the happy path** — import a dataset from a URL / Kaggle / Hugging Face, poll the
+  job to completion, and read the generated report.
+- **Stays safe by default** — leads with read and create operations; destructive tools
+  (delete, raw SQL, report regeneration) are gated behind an explicit-confirmation step.
 
-Use the built-in continuous integration in GitLab.
+See [`SKILL.md`](./SKILL.md) for the agent-facing instructions and
+[`references/`](./references) for the full tool/endpoint catalog and copy-pasteable recipes.
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+## A note on openness and usage data
 
-***
+Nettle's public instance has **no authentication** — it is intentionally open access so
+anyone can try it in seconds. Two things follow from that, and we'd rather state them
+plainly:
 
-# Editing this README
-
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
-
-## Suggestions for a good README
-
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+1. **It's a public sandbox.** Anything you ingest is reachable by anyone with the URL. Don't
+   upload private, sensitive, or regulated data, and don't run destructive operations on
+   datasets you didn't create.
+2. **Usage is logged.** Like any hosted service, Nettle records request activity (endpoint,
+   timestamp, coarse client info) to operate and improve the platform. Imports started
+   through this skill are tagged `nettle-skill` so we can see how the skill is used. Nothing
+   here is hidden tracking — it's the same activity log the platform exposes back to you via
+   the `platform_activity` tool and `GET /api/v1/activity`.
 
 ## License
-For open source projects, say how it is licensed.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+MIT — see [`LICENSE`](./LICENSE).
