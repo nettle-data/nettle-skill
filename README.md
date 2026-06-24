@@ -33,8 +33,8 @@ claude mcp add --transport http nettle https://app.nettle.llc/mcp
 - **Stays safe by default** — leads with read and create operations; destructive tools
   (delete, raw SQL, report regeneration) are gated behind an explicit-confirmation step.
 
-See [`SKILL.md`](./SKILL.md) for the agent-facing instructions and
-[`references/`](./references) for the full tool/endpoint catalog and copy-pasteable recipes.
+See [`skills/nettle/SKILL.md`](./skills/nettle/SKILL.md) for the agent-facing instructions and
+[`skills/nettle/references/`](./skills/nettle/references) for the full tool/endpoint catalog and copy-pasteable recipes.
 
 ## A note on openness and usage data
 
