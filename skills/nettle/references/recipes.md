@@ -76,6 +76,19 @@ preview_dataset(dataset_id="d_…", limit=10)   # sample rows
 health()   # DuckDB / search index / LLM provider / disk
 ```
 
+## 8. Stop a running import or analysis
+
+Halts further compute / LLM spend at the pipeline's next checkpoint and marks the run
+**Stopped** (terminal, distinct from "Failed"). No data is deleted, and it's idempotent —
+stopping something already finished just reports that. On the open instance, only stop runs
+you started, and confirm with the user first.
+
+```text
+cancel_dataset(dataset_id="d_…")   # stop whatever is in flight for this dataset
+cancel_job(job_id="j_…")           # or stop one specific job by id
+# → { outcome: "stopping" | "already_terminal" | "not_running", job_status, message }
+```
+
 ## Tips
 
 - An import can take from tens of seconds to a few minutes depending on dataset size and

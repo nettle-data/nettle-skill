@@ -22,6 +22,7 @@ curl https://app.nettle.llc/health
 | `GET /api/v1/datasets/{id}/preview` | Preview before ingest completes. |
 | `GET /api/v1/datasets/{id}/catalog` | Catalog detail (current batch + tables). |
 | `GET /api/v1/datasets/{id}/logs` | Ingestion event log. |
+| `POST /api/v1/datasets/{id}/cancel` | ⚠️ Stop the dataset's in-flight ingest/analysis at the next checkpoint → "Stopped" (not "Failed"). No data deleted; idempotent. |
 | `DELETE /api/v1/datasets/{id}` | ⚠️ Soft-delete a dataset. |
 
 ### Import from a URL (Kaggle / Hugging Face / HTTP)
@@ -49,6 +50,11 @@ Request body fields: `url` (required), `run_research` (default `true`),
 | --- | --- |
 | `GET /api/v1/jobs/{job_id}` | Job status + progress. |
 | `GET /api/v1/jobs/{job_id}/logs` | Job log entries. |
+| `POST /api/v1/jobs/{job_id}/cancel` | ⚠️ Stop a specific in-flight job at the next checkpoint → "Stopped". Idempotent. |
+
+A cancel returns `{ dataset_id, job_id, outcome, job_status, message }`, where `outcome` is
+`stopping` | `already_terminal` | `not_running` (a stop of an already-finished or idle job is
+a no-op, not an error).
 
 ## Analysis & reports
 

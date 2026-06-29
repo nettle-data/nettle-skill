@@ -30,6 +30,8 @@ tools are already summarized in `SKILL.md`.
 | --- | --- | --- |
 | `get_job_status` | `(job_id)` | Status, current phase, `progress_pct`, error count, elapsed. |
 | `get_job_logs` | `(job_id, after=0)` | Log entries; pass last seq to poll for new ones. |
+| ⚠️ `cancel_dataset` | `(dataset_id)` | Stop the dataset's in-flight ingest/analysis at the next checkpoint → terminal **Stopped** (not Failed). No data deleted; idempotent. **Confirm first.** |
+| ⚠️ `cancel_job` | `(job_id)` | Stop a specific in-flight job by id → **Stopped**. Idempotent. **Confirm first.** |
 
 ## Analysis & reports
 

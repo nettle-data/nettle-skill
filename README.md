@@ -30,8 +30,9 @@ claude mcp add --transport http nettle https://app.nettle.llc/mcp
   documents the REST API (`https://app.nettle.llc/api/v1`, interactive docs at `/docs`).
 - **Drives the happy path** — import a dataset from a URL / Kaggle / Hugging Face, poll the
   job to completion, and read the generated report.
-- **Stays safe by default** — leads with read and create operations; destructive tools
-  (delete, raw SQL, report regeneration) are gated behind an explicit-confirmation step.
+- **Stays safe by default** — leads with read and create operations; destructive or
+  disruptive tools (delete, raw SQL, report regeneration, stopping a run) are gated behind
+  an explicit-confirmation step.
 
 See [`skills/nettle/SKILL.md`](./skills/nettle/SKILL.md) for the agent-facing instructions and
 [`skills/nettle/references/`](./skills/nettle/references) for the full tool/endpoint catalog and copy-pasteable recipes.

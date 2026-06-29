@@ -126,6 +126,9 @@ explicitly asks, and confirm first:**
   `query_dataset` (natural language) for normal use; reach for raw SQL only on request, and
   never run statements that mutate or drop data.
 - **`regenerate_report`** — discards and rebuilds an existing report.
+- **`cancel_dataset` / `cancel_job`** — stop an in-flight ingest/analysis at the next
+  checkpoint (terminal "Stopped", distinct from "Failed"). No data is deleted and the call is
+  idempotent, but on this open instance never stop a run you didn't start in this session.
 
 If the user asks for one of these, state plainly what it will do and get a yes before
 proceeding.
